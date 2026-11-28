@@ -1,3 +1,6 @@
 [submodule "external/pugixml"]
 	path = external/pugixml
 	url = https://github.com/zeux/pugixml
+[submodule "external/raylib"]
+	path = external/raylib
+	url = https://github.com/raysan5/raylib/
