@@ -6,7 +6,12 @@ set(CMAKE_CXX_STANDARD 20)
 
 file(GLOB_RECURSE PEACH_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
 
-add_library(${PROJECT_NAME} STATIC ${PEACH_SRC})
+set(MAC_SRC)
+if(APPLE)
+    set(MAC_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/utilities/MacOS.mm)
+endif()
+
+add_library(${PROJECT_NAME} STATIC ${PEACH_SRC} ${MAC_SRC})
 
 target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
