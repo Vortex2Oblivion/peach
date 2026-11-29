@@ -8,6 +8,7 @@
 #include "utilities/Timer.hpp"
 #include "utilities/Tween.hpp"
 #include "rlgl.h"
+#include "system/Window.hpp"
 
 namespace peach {
 	std::unique_ptr<Scene> Game::scene;
@@ -22,6 +23,10 @@ namespace peach {
 		defaultCamera = std::make_shared<Camera>();
 		cameras = {defaultCamera};
 		scene->create();
+
+		while (!system::Window::shouldClose()) {
+			update(GetFrameTime());
+		}
 	}
 
 	void Game::switchScene(std::unique_ptr<Scene> newScene) {
