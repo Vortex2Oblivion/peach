@@ -8,7 +8,7 @@ file(GLOB_RECURSE PEACH_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
 
 set(MAC_SRC)
 if(APPLE)
-    set(MAC_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/utilities/MacOS.mm)
+    set(MAC_SRC src/system/OS.mm)
 endif()
 
 add_library(${PROJECT_NAME} STATIC ${PEACH_SRC} ${MAC_SRC})
@@ -21,3 +21,22 @@ target_link_libraries(${PROJECT_NAME} raylib)
 
 add_subdirectory(external/pugixml)
 target_link_libraries(${PROJECT_NAME} pugixml)
+
+if (WIN32)
+    target_link_libraries(${PROJECT_NAME} dwmapi)
+endif ()
+
+
+    if (LINUX)
+    add_compile_definitions(PEACH_LINUX)
+elseif (WIN32)
+    add_compile_definitions(PEACH_WINDOWS)
+elseif (ANDROID)
+    add_compile_definitions(PEACH_ANDROID)
+elseif (IOS)
+    add_compile_definitions(PEACH_IOS)
+elseif (APPLE)
+    add_compile_definitions(PEACH_MACOS)
+elseif (BSD)
+    add_compile_definitions(PEACH_BSD)
+endif ()

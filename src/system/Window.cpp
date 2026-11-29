@@ -1,10 +1,16 @@
 #include "system/Window.hpp"
+#include "system/OS.hpp"
 
 #include "raylib.h"
 
 namespace peach::system::Window {
 	void open(const int width, const int height, const std::string &title) {
 		InitWindow(width, height, title.c_str());
+#ifdef PEACH_MACOS
+		OS::fixWindowColorSpace();
+#elif PEACH_WINDOWS
+		OS::setDarkMode();
+#endif
 	}
 
 	void close() {

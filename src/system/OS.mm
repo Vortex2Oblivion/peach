@@ -1,12 +1,12 @@
-#include "utilities/MacOS.hpp"
+#include "system/OS.hpp"
 
-#include "raylib.h"
+#include "system/Window.hpp"
 #include <Cocoa/Cocoa.h>
 
 
-namespace peach::utilities::MacOS{
+namespace peach::system::OS{
     void fixWindowColorSpace() {
-       auto nativeWindow = (NSWindow*)GetWindowHandle();
+       auto nativeWindow = (NSWindow*)Window::getHandle();
 
        if (nativeWindow == nullptr) {
            return;
