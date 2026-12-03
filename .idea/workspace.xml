@@ -35,16 +35,14 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="36c941ae-bbdd-4bc6-b5a2-a2ea89158ca9" name="Changes" comment="create test project">
-      <change afterPath="$PROJECT_DIR$/include/system/OS.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
+    <list default="true" id="36c941ae-bbdd-4bc6-b5a2-a2ea89158ca9" name="Changes" comment="add os specific stuff">
+      <change afterPath="$PROJECT_DIR$/.gitattributes" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/dictionaries/project.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/external/pugixml" beforeDir="false" afterPath="$PROJECT_DIR$/external/pugixml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/external/raylib" beforeDir="false" afterPath="$PROJECT_DIR$/external/raylib" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/include/utilities/MacOS.hpp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/system/Window.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/system/Window.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/utilities/MacOS.mm" beforeDir="false" afterPath="$PROJECT_DIR$/src/system/OS.mm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/Sprite.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/include/Sprite.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Sprite.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Sprite.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,6 +61,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$/external/raylib" value="efa5f2e0547d316264417b132a15bb7bd0e395ea" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="ROOT_SYNC" value="DONT_SYNC" />
   </component>
@@ -80,67 +83,68 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/src/system/OS.mm" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Users/user/CLionProjects/peach/src/Sprite.cpp" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MacroExpansionManager">
     <option name="directoryName" value="1Wy6OePu" />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="8.706292932529403E-27" />
-      <entry key="MS500" value="6.137148826155972E-6" />
-      <entry key="S2" value="0.049773151100231894" />
-      <entry key="S5" value="0.3130373935964534" />
-      <entry key="S10" value="0.9283494494904394" />
-      <entry key="S30" value="4.758332712069709" />
-      <entry key="S60" value="8.091243938627247" />
-      <entry key="M2" value="11.32555501393404" />
-      <entry key="M5" value="20.230887507065297" />
-      <entry key="M10" value="43.37571062563748" />
-      <entry key="M15" value="69.84570399436896" />
-      <entry key="M30" value="138.38141474102096" />
-      <entry key="H1" value="254.88930244102565" />
-      <entry key="H2" value="437.52932073300724" />
-      <entry key="H4" value="638.9210688226624" />
-      <entry key="D1" value="962.7567661644439" />
-      <entry key="W1" value="1046.7781053363622" />
+      <entry key="MS100" value="1.1155169070183194E-4" />
+      <entry key="MS500" value="0.16223642308788272" />
+      <entry key="S2" value="0.7593723578978966" />
+      <entry key="S5" value="1.276638066618368" />
+      <entry key="S10" value="1.8783093645598625" />
+      <entry key="S30" value="5.515634983969417" />
+      <entry key="S60" value="9.713982051946264" />
+      <entry key="M2" value="15.869587677150761" />
+      <entry key="M5" value="25.522861956454353" />
+      <entry key="M10" value="31.57038774362833" />
+      <entry key="M15" value="34.60433996960116" />
+      <entry key="M30" value="40.19482743836636" />
+      <entry key="H1" value="50.51837415342707" />
+      <entry key="H2" value="66.34490447377647" />
+      <entry key="H4" value="85.69770295158794" />
+      <entry key="D1" value="541.3488644420421" />
+      <entry key="W1" value="1100.6709135720748" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000030558390716" />
-      <entry key="S2" value="1.041810239422826" />
-      <entry key="S5" value="1.281493936504845" />
-      <entry key="S10" value="1.5705050179552738" />
-      <entry key="S30" value="2.836537085356847" />
-      <entry key="S60" value="4.510233378504279" />
-      <entry key="M2" value="6.254967739990622" />
-      <entry key="M5" value="9.204985751765987" />
-      <entry key="M10" value="16.056924860909028" />
-      <entry key="M15" value="23.652396928322958" />
-      <entry key="M30" value="42.330529214292284" />
-      <entry key="H1" value="68.56538050888688" />
-      <entry key="H2" value="103.0350266251263" />
-      <entry key="H4" value="137.79706181115554" />
-      <entry key="D1" value="188.5797105499239" />
-      <entry key="W1" value="200.81957752767707" />
+      <entry key="MS100" value="1.000000000000002" />
+      <entry key="MS500" value="1.0011597262392815" />
+      <entry key="S2" value="1.186259326053647" />
+      <entry key="S5" value="1.6237834289443556" />
+      <entry key="S10" value="2.210150566818238" />
+      <entry key="S30" value="3.6108208901115613" />
+      <entry key="S60" value="5.134125001273825" />
+      <entry key="M2" value="7.223534841020126" />
+      <entry key="M5" value="9.89629269688563" />
+      <entry key="M10" value="11.547918469767326" />
+      <entry key="M15" value="12.59732565052685" />
+      <entry key="M30" value="14.692436599923095" />
+      <entry key="H1" value="17.2707316394331" />
+      <entry key="H2" value="20.258692664591912" />
+      <entry key="H4" value="23.836418177340985" />
+      <entry key="D1" value="115.44089361604445" />
+      <entry key="W1" value="223.97222125486914" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.275167222739233E-6" />
-      <entry key="MS500" value="0.0799983520542285" />
-      <entry key="S2" value="0.6045946387171389" />
-      <entry key="S5" value="1.3112271407069687" />
-      <entry key="S10" value="2.3076870958095776" />
-      <entry key="S30" value="7.459517953604566" />
-      <entry key="S60" value="12.496195097524671" />
-      <entry key="M2" value="17.50916274006014" />
-      <entry key="M5" value="29.392775128255654" />
-      <entry key="M10" value="59.39540453917734" />
-      <entry key="M15" value="93.46207480113715" />
-      <entry key="M30" value="180.67970768430604" />
-      <entry key="H1" value="323.42672053301726" />
-      <entry key="H2" value="540.5415092383846" />
-      <entry key="H4" value="776.7021015076323" />
-      <entry key="D1" value="1151.3326806918742" />
-      <entry key="W1" value="1247.5971019400313" />
+      <entry key="MS100" value="4.98607639555932E-4" />
+      <entry key="MS500" value="0.29983759761143847" />
+      <entry key="S2" value="1.4618568511359138" />
+      <entry key="S5" value="2.606744882346207" />
+      <entry key="S10" value="3.8914839698780583" />
+      <entry key="S30" value="9.016024464303309" />
+      <entry key="S60" value="14.766117681749602" />
+      <entry key="M2" value="23.030386668761874" />
+      <entry key="M5" value="35.38063367801815" />
+      <entry key="M10" value="43.09448204680105" />
+      <entry key="M15" value="47.183842326729014" />
+      <entry key="M30" value="54.87643603742765" />
+      <entry key="H1" value="67.78254251188838" />
+      <entry key="H2" value="86.59968072160615" />
+      <entry key="H4" value="109.53178883638563" />
+      <entry key="D1" value="656.7875857618507" />
+      <entry key="W1" value="1324.6425165977575" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
@@ -174,6 +178,7 @@
     &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
@@ -195,14 +200,15 @@
       <recent name="$PROJECT_DIR$/peach" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/include" />
       <recent name="$PROJECT_DIR$/src/system" />
       <recent name="$PROJECT_DIR$/include/system" />
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.peach_test">
-    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
       <method v="2">
-        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
       </method>
     </configuration>
     <configuration name="glfw" type="CMakeRunConfiguration" factoryName="Application" folderName="GLFW3" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="peach_test" TARGET_NAME="glfw" CONFIG_NAME="Debug">
@@ -248,34 +254,20 @@
   &quot;profileIdByStamp&quot;: [
     {
       &quot;first&quot;: {
-        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.glfw&quot;,
-        &quot;cmake&quot;: null
-      },
-      &quot;second&quot;: &quot;7fed9e30-fcf8-44af-9d50-cafade44bb47&quot;
-    },
-    {
-      &quot;first&quot;: {
-        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.peach&quot;,
-        &quot;cmake&quot;: null
-      },
-      &quot;second&quot;: &quot;7fed9e30-fcf8-44af-9d50-cafade44bb47&quot;
-    },
-    {
-      &quot;first&quot;: {
-        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.glfw&quot;,
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.peach_test&quot;,
         &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      &quot;second&quot;: &quot;7fed9e30-fcf8-44af-9d50-cafade44bb47&quot;
+      &quot;second&quot;: &quot;e3b05b9e-a040-4513-89f1-46689151495d&quot;
     },
     {
       &quot;first&quot;: {
-        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.peach&quot;,
-        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.peach_test&quot;,
+        &quot;cmake&quot;: null
       },
-      &quot;second&quot;: &quot;7fed9e30-fcf8-44af-9d50-cafade44bb47&quot;
+      &quot;second&quot;: &quot;e3b05b9e-a040-4513-89f1-46689151495d&quot;
     }
   ],
-  &quot;modificationCount&quot;: 13
+  &quot;modificationCount&quot;: 21
 }</component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">

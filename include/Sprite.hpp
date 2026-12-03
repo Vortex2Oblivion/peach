@@ -1,102 +1,46 @@
 #pragma once
+#include "Object.hpp"
 
-#include <string>
-#include <unordered_map>
+namespace peach
+{
+    class Sprite : public Object
+    {
+    public:
+        explicit Sprite(float x = 0.0f, float y = 0.0f);
+        ~Sprite() override;
 
-#include "Camera.hpp"
-#include "animation/AnimationController.hpp"
-#include "graphics/Shader.hpp"
-#include "math/Axes.hpp"
+        animation::AnimationController animation;
 
-namespace peach {
-	class Sprite {
-	public:
-		explicit Sprite(float x = 0.0f, float y = 0.0f);
-		virtual ~Sprite();
+        Texture texture = {};
 
-		bool drawHitbox = false;
+        static size_t getEstimatedVRAMUsage();
 
-		bool flipX = false;
-		bool flipY = false;
+        bool loadTexture(const std::string& path);
+        void makeTexture(int width, int height, Color textureColor);
 
-		bool visible = true;
+        void centerOffsets();
+        void updateHitbox() override;
 
-		float angle = 0.0f;
-		float alpha = 1.0f;
+        [[nodiscard]] std::shared_ptr<animation::Animation> getCurrentAnimation() const;
 
-		BlendMode blend = BLEND_ALPHA;
+        void setTextureWrap(TextureWrap wrap);
+        [[nodiscard]] TextureWrap getTextureWrap() const;
 
-		bool alive = false;
+        void setAntialiasing(bool enable);
+        [[nodiscard]] bool getAntialiasing() const;
 
-		size_t ID = 0;
-		Vector2 position = Vector2Zero();
+        static void clearTextureCache();
+        static void precacheTexture(const std::string& path);
 
-		std::shared_ptr<Camera> camera = nullptr;
+        void update(float delta) override;
+        void draw(float x, float y, const std::shared_ptr<Camera>& cam) override;
 
-		Color color = WHITE;
-		Color hitboxColor = BLUE;
-
-		Vector2 origin = Vector2Zero();
-		Vector2 offset = Vector2Zero();
-		Vector2 scale = Vector2One();
-		Vector2 scrollFactor = Vector2One();
-
-		Vector2 velocity = Vector2Zero();
-		Vector2 acceleration = Vector2Zero();
-		Vector2 drag = Vector2Zero();
-		Vector2 maxVelocity = Vector2{.x = 10000.0f, .y = 10000.0f};
-
-		Matrix matrix = MatrixIdentity();
-
-		float angularVelocity = 0.0f;
-		float angularAcceleration = 0.0f;
-		float angularDrag = 0.0f;
-		float maxAngular = 0.0f;
-
-		Rectangle source = {};
-		Rectangle dest = {};
-		Rectangle hitbox = {};
-
-		Texture texture = {};
-
-		std::vector<std::shared_ptr<graphics::Shader>> shaders = {};
-
-		animation::AnimationController animation;
-
-		bool loadTexture(const std::string &path);
-		void makeTexture(int width, int height, Color textureColor);
-		bool isOnScreen(const std::shared_ptr<Camera> &cam) const;
-		Vector2 getMidpoint() const;
-
-		std::shared_ptr<animation::Animation> getCurrentAnimation() const;
-
-		virtual void updateHitbox();
-		void centerOffsets();
-		void centerOrigin();
-		void screenCenter(math::Axes axes = math::Axes::XY);
-		void centerOn(Rectangle rect, math::Axes axes = math::Axes::XY);
-		void centerOn(const std::shared_ptr<Sprite> &sprite, math::Axes axes = math::Axes::XY);
-
-		virtual void draw(float x, float y, const std::shared_ptr<Camera> &cam);
-		virtual void update(float delta);
-
-		void setTextureWrap(TextureWrap wrap);
-		TextureWrap getTextureWrap() const;
-
-		void setAntialiasing(bool enable);
-		bool getAntialiasing() const;
-
-		static void clearTextureCache();
-		static void precacheTexture(const std::string &path);
-
-		static size_t getEstimatedVRAMUsage();
-
-	protected:
-		bool antialiasing = true;
-		TextureWrap textureWrap = TEXTURE_WRAP_CLAMP;
-		Vector2 rawPos = Vector2Zero();
-		void updateMotion(float delta);
-		void prepareMatrix();
-		static std::unordered_map<std::string, Texture> textureCache;
-	};
+    protected:
+        static std::unordered_map<std::string, Texture> textureCache;
+        bool antialiasing = true;
+        TextureWrap textureWrap = TEXTURE_WRAP_CLAMP;
+        void prepareMatrix() override;
+        void drawToScreen() override;
+        void prepareToDraw() override;
+    };
 } // namespace peach
