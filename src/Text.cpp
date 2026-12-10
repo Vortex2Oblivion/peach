@@ -26,13 +26,13 @@ namespace peach
         if (fontCache.contains(path))
         {
             font = fontCache[path];
+        	setText(text);
             return;
         }
         if (FileExists(path.string().c_str()))
         {
             fontCache[path] = LoadFont(path.string().c_str());
             loadFont(path);
-            updateHitbox();
         }
     }
 
