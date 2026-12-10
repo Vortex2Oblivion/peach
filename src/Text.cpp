@@ -58,7 +58,7 @@ namespace peach
                 const float rad = static_cast<float>(i) / 8.0f * PI * 2.0f;
 
                 DrawTextPro(font, text.c_str(), Vector2{.x = cos(rad) * _borderSize, .y = sin(rad) * _borderSize},
-                            origin, angle, size,
+                            Vector2Zero(), 0.0f, size,
                             spacing, borderColor);
             }
         }
