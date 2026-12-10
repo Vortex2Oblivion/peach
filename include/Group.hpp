@@ -4,13 +4,13 @@
 #include <memory>
 #include <type_traits>
 #include <vector>
-#include "Sprite.hpp"
+#include "Object.hpp"
 
 namespace peach {
 	template<typename T>
-	concept IsSprite = std::is_base_of_v<Sprite, T>;
-	template<IsSprite T = Sprite>
-	class Group : public Sprite {
+	concept IsObject = std::is_base_of_v<Object, T>;
+	template<IsObject T = Object>
+	class Group : public Object {
 	public:
 		explicit Group(float x = 0.0f, float y = 0.0f);
 		~Group() override;
@@ -28,40 +28,40 @@ namespace peach {
 		std::vector<std::shared_ptr<T>> members = {};
 	};
 
-	template<IsSprite T>
-	Group<T>::Group(const float x, const float y) : Sprite(x, y) {}
+	template<IsObject T>
+	Group<T>::Group(const float x, const float y) : Object(x, y) {}
 
 
-	template<IsSprite T>
+	template<IsObject T>
 	Group<T>::~Group() {
 		if (!WindowShouldClose()) {
 			members.clear();
 		}
 	}
 
-	template<IsSprite T>
+	template<IsObject T>
 	void Group<T>::add(std::shared_ptr<T> object) {
 		members.push_back(object);
 	}
 
-	template<IsSprite T>
+	template<IsObject T>
 	void Group<T>::remove(std::shared_ptr<T> object) {
 		if (auto ranges = std::ranges::find(members, object); ranges != members.end()) {
 			members.erase(ranges);
 		}
 	}
 
-	template<IsSprite T>
+	template<IsObject T>
 	void Group<T>::clear() {
 		members.clear();
 	}
 
-	template<IsSprite T>
+	template<IsObject T>
 	size_t Group<T>::size() {
 		return members.size();
 	}
 
-	template<IsSprite T>
+	template<IsObject T>
 	void Group<T>::draw(const float x, const float y, const std::shared_ptr<Camera> &cam) {
 		for (auto member: members) {
 			if (member != nullptr) {
@@ -70,7 +70,7 @@ namespace peach {
 		}
 	}
 
-	template<IsSprite T>
+	template<IsObject T>
 	void Group<T>::update(float delta) {
 		for (auto member: members) {
 			if (member != nullptr) {

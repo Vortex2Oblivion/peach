@@ -75,7 +75,7 @@ namespace peach {
 		Vector2 rawPos = Vector2Zero();
 		void updateMotion(float delta);
 		virtual void prepareMatrix();
-		virtual void drawToScreen() = 0;
-		virtual void prepareToDraw() = 0;
+		virtual void drawToScreen();
+		virtual void prepareToDraw();
 	};
 } // namespace peach

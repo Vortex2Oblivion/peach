@@ -175,18 +175,18 @@ namespace peach
         {
             EndBlendMode();
         }
+        rlPopMatrix();
 
         if (drawHitbox)
         {
             DrawRectanglePro(Rectangle{
-                                 .x = hitbox.x + dest.x - offset.y,
-                                 .y = hitbox.y + dest.y - offset.y,
+                                 .x = rawPos.x + hitbox.x,
+                                 .y = rawPos.y  + hitbox.y,
                                  .width = hitbox.width,
                                  .height = hitbox.height
                              },
-                             origin * scale, angle, ColorAlpha(hitboxColor, 0.5f * alpha));
+                             origin, angle, ColorAlpha(hitboxColor, 0.5f * alpha));
         }
-        rlPopMatrix();
     }
 
 
@@ -215,5 +215,15 @@ namespace peach
         _delta = velocity.y * delta;
         velocity.y += velocityDelta;
         position.y += _delta;
+    }
+
+    void Object::drawToScreen()
+    {
+
+    }
+
+    void Object::prepareToDraw()
+    {
+
     }
 } // namespace peach

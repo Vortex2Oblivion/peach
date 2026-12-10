@@ -1,10 +1,15 @@
 #pragma once
 
 #include "Scene.hpp"
+#include "Text.hpp"
 
 using namespace peach;
 
-class MyScene : public Scene {
+class MyScene : public Scene
+{
+public:
+    void update(float delta) override;
 protected:
-	void create() override;
+    std::shared_ptr<Text> text = nullptr;
+    void create() override;
 };

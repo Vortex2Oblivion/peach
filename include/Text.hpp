@@ -3,10 +3,10 @@
 #include "Sprite.hpp"
 
 namespace peach {
-	class Text : public Sprite {
+	class Text : public Object {
 	public:
 		static std::unordered_map<std::filesystem::path, Font> fontCache;
-		Text(float x, float y, const std::string &text);
+		explicit Text(float x = 0.0f, float y = 0.0f, const std::string &text = "");
 		~Text() override;
 
 		float size = 24.0f;
@@ -19,12 +19,11 @@ namespace peach {
 		std::string getText();
 		void setText(const std::string &newText);
 
-		void updateHitbox() override;
-		void draw(float x, float y, const std::shared_ptr<Camera> &cam) override;
-
 		static void clearFontCache();
 
 	protected:
+		void drawToScreen() override;
+		void prepareToDraw() override;
 		std::string text;
 		Font font = GetFontDefault();
 		static std::unordered_map<std::string, Texture> textureCache;
