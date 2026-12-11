@@ -159,9 +159,9 @@ namespace peach::animation {
 		animationOffsets[name] = Vector2Zero();
 	}
 
-	void AnimationController::addOffset(const std::string &name, const float x, const float y) { addOffset(name, Vector2{.x = x, .y = y}); }
+	void AnimationController::addOffset(const std::string &name, const float x, const float y) { addOffset(name, math::Vector2(x, y)); }
 
-	void AnimationController::addOffset(const std::string &name, const Vector2 offset) { animationOffsets[name] = offset; }
+	void AnimationController::addOffset(const std::string &name, const math::Vector2 offset) { animationOffsets[name] = offset; }
 
 	void AnimationController::swap(const std::string &a, const std::string &b) {
 		std::swap(animations[a], animations[b]);

@@ -2,6 +2,8 @@
   <dictionary name="project">
     <words>
       <w>VRAM</w>
+      <w>ortho</w>
+      <w>unproject</w>
       <w>vram</w>
     </words>
   </dictionary>

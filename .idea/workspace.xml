@@ -36,15 +36,18 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="36c941ae-bbdd-4bc6-b5a2-a2ea89158ca9" name="Changes" comment="start to rewrite drawing again">
+    <list default="true" id="36c941ae-bbdd-4bc6-b5a2-a2ea89158ca9" name="Changes" comment="text fixes">
+      <change beforePath="$PROJECT_DIR$/.idea/dictionaries/project.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dictionaries/project.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/include/Group.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/include/Group.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/external/raylib" beforeDir="false" afterPath="$PROJECT_DIR$/external/raylib" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/Camera.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/include/Camera.hpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/include/Object.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/include/Object.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/include/Text.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/include/Text.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/animation/AnimationController.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/include/animation/AnimationController.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Camera.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Camera.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Game.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Game.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Object.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Object.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Text.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Text.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/MyScene.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/test/MyScene.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/MyScene.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/test/MyScene.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/animation/AnimationController.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/animation/AnimationController.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/Main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/test/Main.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,68 +88,68 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/src/system/OS.mm" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///Users/user/CLionProjects/peach/src/Sprite.cpp" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/user/CLionProjects/peach/external/raylib/src/rtextures.c" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MacroExpansionManager">
     <option name="directoryName" value="1Wy6OePu" />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="4.351668227815768E-6" />
-      <entry key="MS500" value="0.0853704845537807" />
-      <entry key="S2" value="0.7020987144767832" />
-      <entry key="S5" value="1.27171103448583" />
-      <entry key="S10" value="1.676584845028359" />
-      <entry key="S30" value="3.3449883640666296" />
-      <entry key="S60" value="5.926933164190015" />
-      <entry key="M2" value="8.95829325300354" />
-      <entry key="M5" value="12.772515550857683" />
-      <entry key="M10" value="19.276183770542527" />
-      <entry key="M15" value="27.863172636909045" />
-      <entry key="M30" value="53.02197850753196" />
-      <entry key="H1" value="86.24481391621347" />
-      <entry key="H2" value="121.2994948981836" />
-      <entry key="H4" value="154.668524420811" />
-      <entry key="D1" value="616.4065348985933" />
-      <entry key="W1" value="1187.9412679625946" />
+      <entry key="MS100" value="1.3186401568298156" />
+      <entry key="MS500" value="1.7960368826287607" />
+      <entry key="S2" value="2.2263153066190844" />
+      <entry key="S5" value="3.229575288862515" />
+      <entry key="S10" value="4.184491503608928" />
+      <entry key="S30" value="5.622016477578625" />
+      <entry key="S60" value="7.3366575253179" />
+      <entry key="M2" value="12.876098675472985" />
+      <entry key="M5" value="33.44592545505453" />
+      <entry key="M10" value="57.19456698427543" />
+      <entry key="M15" value="76.77429286144701" />
+      <entry key="M30" value="139.6310635361182" />
+      <entry key="H1" value="260.2679559027571" />
+      <entry key="H2" value="427.73039848783264" />
+      <entry key="H4" value="601.0378205510347" />
+      <entry key="D1" value="1229.638017755837" />
+      <entry key="W1" value="1888.9256273538697" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000000000095" />
-      <entry key="MS500" value="1.0015732896309546" />
-      <entry key="S2" value="1.1992492964957195" />
-      <entry key="S5" value="1.5607054766588035" />
-      <entry key="S10" value="2.0005704550665717" />
-      <entry key="S30" value="3.533209314641711" />
-      <entry key="S60" value="5.282162504717254" />
-      <entry key="M2" value="7.042384290412693" />
-      <entry key="M5" value="9.218279829270722" />
-      <entry key="M10" value="13.278766422736124" />
-      <entry key="M15" value="17.56518301705523" />
-      <entry key="M30" value="27.51024492149295" />
-      <entry key="H1" value="38.30475079047226" />
-      <entry key="H2" value="47.78962731862247" />
-      <entry key="H4" value="55.678235344070565" />
-      <entry key="D1" value="149.7707690864189" />
-      <entry key="W1" value="260.9993768587909" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="5.219120596952546E-229" />
+      <entry key="S2" value="1.0824718562267735E-57" />
+      <entry key="S5" value="2.3713878586950877E-23" />
+      <entry key="S10" value="6.93048055344153E-12" />
+      <entry key="S30" value="3.4784107727144705E-4" />
+      <entry key="S60" value="0.03324021785577396" />
+      <entry key="M2" value="0.4167313063736064" />
+      <entry key="M5" value="2.561005628832073" />
+      <entry key="M10" value="5.57523497179321" />
+      <entry key="M15" value="8.303606163064021" />
+      <entry key="M30" value="17.240901865986913" />
+      <entry key="H1" value="38.14037627911521" />
+      <entry key="H2" value="76.82555445310895" />
+      <entry key="H4" value="123.61422470255003" />
+      <entry key="D1" value="272.85202947353196" />
+      <entry key="W1" value="407.42979395051924" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.004645341326346656" />
-      <entry key="MS500" value="0.3584706854217705" />
-      <entry key="S2" value="1.4145807547854388" />
-      <entry key="S5" value="2.527844143974199" />
-      <entry key="S10" value="3.4833322043729082" />
-      <entry key="S30" value="6.770026515206611" />
-      <entry key="S60" value="11.12568800722628" />
-      <entry key="M2" value="15.942484330985282" />
-      <entry key="M5" value="21.95855090854488" />
-      <entry key="M10" value="32.53038729409589" />
-      <entry key="M15" value="45.405996863195355" />
-      <entry key="M30" value="80.5138986411143" />
-      <entry key="H1" value="124.53636566927919" />
-      <entry key="H2" value="169.08069803723305" />
-      <entry key="H4" value="210.34177045458532" />
-      <entry key="D1" value="766.174658040177" />
-      <entry key="W1" value="1448.939951909266" />
+      <entry key="MS100" value="0.9599128916954286" />
+      <entry key="MS500" value="1.2225028662841304" />
+      <entry key="S2" value="1.9497825782119385" />
+      <entry key="S5" value="3.0521165950209985" />
+      <entry key="S10" value="4.059666695372585" />
+      <entry key="S30" value="5.5604763960021435" />
+      <entry key="S60" value="7.325548739088711" />
+      <entry key="M2" value="13.247648013318127" />
+      <entry key="M5" value="35.95406303220021" />
+      <entry key="M10" value="62.72335515413995" />
+      <entry key="M15" value="85.03662898587956" />
+      <entry key="M30" value="156.83655524929745" />
+      <entry key="H1" value="298.37635799466403" />
+      <entry key="H2" value="504.5291819619657" />
+      <entry key="H4" value="724.6328786667406" />
+      <entry key="D1" value="1502.4839607119252" />
+      <entry key="W1" value="2296.3541734390988" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
@@ -185,7 +188,7 @@
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/user/CLionProjects/peach/peach&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/user/CLionProjects/peach/src/math&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -199,20 +202,19 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/math" />
+      <recent name="$PROJECT_DIR$/include/math" />
       <recent name="$PROJECT_DIR$/peach" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/math" />
+      <recent name="$PROJECT_DIR$/include/math" />
       <recent name="$PROJECT_DIR$/include" />
       <recent name="$PROJECT_DIR$/src/system" />
       <recent name="$PROJECT_DIR$/include/system" />
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.peach_test">
-    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
-      <method v="2">
-        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="glfw" type="CMakeRunConfiguration" factoryName="Application" folderName="GLFW3" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="peach_test" TARGET_NAME="glfw" CONFIG_NAME="Debug">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
@@ -293,6 +295,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="remove" />
     <MESSAGE value="create test project" />
-    <option name="LAST_COMMIT_MESSAGE" value="create test project" />
+    <MESSAGE value="text fixes" />
+    <option name="LAST_COMMIT_MESSAGE" value="text fixes" />
   </component>
 </project>

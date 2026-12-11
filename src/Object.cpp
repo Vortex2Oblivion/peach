@@ -43,7 +43,7 @@ namespace peach
 
     bool Object::isOnScreen(const std::shared_ptr<Camera>& cam) const
     {
-        const auto [x, y] = cam->getWorldToScreen(Vector2{.x = rawPos.x, .y = rawPos.y});
+        const auto [x, y] = cam->getWorldToScreen(rawPos);
         return cam->containsPoint(x, y, dest.width * scale.x, dest.height * scale.y);
     }
 
@@ -92,7 +92,7 @@ namespace peach
             axes);
     }
 
-    Vector2 Object::getMidpoint() const
+    math::Vector2 Object::getMidpoint() const
     {
         return position + offset + Vector2{.x = hitbox.width / 2.0f, .y = hitbox.height / 2.0f} -
             Vector2{.x = 1280.0 / 2.0f, .y = 720.0f / 2.0f};

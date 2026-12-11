@@ -8,6 +8,7 @@
 #include "utilities/Timer.hpp"
 #include "utilities/Tween.hpp"
 #include "rlgl.h"
+#include "math/Vector2.hpp"
 #include "system/Window.hpp"
 
 namespace peach {
@@ -133,7 +134,7 @@ namespace peach {
 										 .y = camera->target.y,
 										 .width = static_cast<float>(GetRenderWidth()),
 										 .height = static_cast<float>(GetRenderHeight())},
-							   Vector2Zero(), 0.0f, ColorAlpha(camera->flashColor, camera->flashAlpha));
+							   math::Vector2::zero(), 0.0f, ColorAlpha(camera->flashColor, camera->flashAlpha));
 			}
 
 			EndMode2D();

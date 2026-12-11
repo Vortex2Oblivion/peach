@@ -7,6 +7,7 @@
 #include "animation/AnimationController.hpp"
 #include "graphics/Shader.hpp"
 #include "math/Axes.hpp"
+#include "math/Vector2.hpp"
 
 namespace peach {
 	class Object {
@@ -29,22 +30,22 @@ namespace peach {
 		bool alive = false;
 
 		size_t ID = 0;
-		Vector2 position = Vector2Zero();
+		math::Vector2 position = math::Vector2::zero();
 
 		std::shared_ptr<Camera> camera = nullptr;
 
 		Color color = WHITE;
 		Color hitboxColor = BLUE;
 
-		Vector2 origin = Vector2Zero();
-		Vector2 offset = Vector2Zero();
-		Vector2 scale = Vector2One();
-		Vector2 scrollFactor = Vector2One();
+		math::Vector2 origin = math::Vector2::zero();
+		math::Vector2 offset = math::Vector2::zero();
+		math::Vector2 scale = math::Vector2::one();
+		math::Vector2 scrollFactor = math::Vector2::one();
 
-		Vector2 velocity = Vector2Zero();
-		Vector2 acceleration = Vector2Zero();
-		Vector2 drag = Vector2Zero();
-		Vector2 maxVelocity = Vector2{.x = 10000.0f, .y = 10000.0f};
+		math::Vector2 velocity = math::Vector2::zero();
+		math::Vector2 acceleration = math::Vector2::zero();
+		math::Vector2 drag = math::Vector2::zero();
+		math::Vector2 maxVelocity = math::Vector2(10000.0f, 10000.0f);
 
 		Matrix matrix = MatrixIdentity();
 
@@ -61,7 +62,7 @@ namespace peach {
 
 
 		[[nodiscard]] bool isOnScreen(const std::shared_ptr<Camera> &cam) const;
-		[[nodiscard]] Vector2 getMidpoint() const;
+		[[nodiscard]] math::Vector2 getMidpoint() const;
 
 		virtual void updateHitbox();
 		void centerOrigin();
@@ -72,7 +73,7 @@ namespace peach {
 		virtual void draw(float x, float y, const std::shared_ptr<Camera> &cam);
 		virtual void update(float delta);
 	protected:
-		Vector2 rawPos = Vector2Zero();
+		math::Vector2 rawPos = math::Vector2::zero();
 		void updateMotion(float delta);
 		virtual void prepareMatrix();
 		virtual void drawToScreen();

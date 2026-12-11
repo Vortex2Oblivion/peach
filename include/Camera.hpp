@@ -7,6 +7,7 @@
 #include "graphics/Shader.hpp"
 #include "raylib.h"
 #include "raymath.h"
+#include "math/Vector2.hpp"
 
 namespace peach {
 	class Camera {
@@ -23,10 +24,10 @@ namespace peach {
 		float flashDuration = 0.0f;
 		Color flashColor = BLANK;
 
-		Vector2 target = Vector2Zero();
-		Vector2 position = Vector2Zero();
+		math::Vector2 target = math::Vector2::zero();
+		math::Vector2 position = math::Vector2::zero();
 
-		Vector2 follow = Vector2Zero();
+		math::Vector2 follow = math::Vector2::zero();
 
 		BlendMode blend = BLEND_ALPHA;
 
@@ -39,8 +40,8 @@ namespace peach {
 
 		[[nodiscard]] bool containsPoint(float x, float y, float width, float height) const;
 
-		[[nodiscard]] Vector2 getScreenToWorld(Vector2 pos) const;
-		[[nodiscard]] Vector2 getWorldToScreen(Vector2 pos) const;
+		[[nodiscard]] math::Vector2 getScreenToWorld(math::Vector2 pos) const;
+		[[nodiscard]] math::Vector2 getWorldToScreen(math::Vector2 pos) const;
 
 		[[nodiscard]] Camera2D getCamera() const;
 		[[nodiscard]] RenderTexture getRenderTexture() const;
