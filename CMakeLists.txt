@@ -4,16 +4,16 @@ project(peach LANGUAGES CXX VERSION 0.0.1)
 
 set(CMAKE_CXX_STANDARD 20)
 
-file(GLOB_RECURSE PEACH_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
+file(GLOB_RECURSE PEACH_SRC ${CMAKE_CURRENT_SOURCE_DIR}/peach/*.cpp)
 
 set(MAC_SRC)
 if(APPLE)
-    set(MAC_SRC src/system/OS.mm)
+    set(MAC_SRC peach/system/OS.mm)
 endif()
 
 add_library(${PROJECT_NAME} STATIC ${PEACH_SRC} ${MAC_SRC})
 
-target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/)
 
 add_compile_definitions(SUPPORT_BUSY_WAIT_LOOP)
 add_subdirectory(external/raylib)
@@ -27,7 +27,7 @@ if (WIN32)
 endif ()
 
 
-    if (LINUX)
+if (LINUX)
     add_compile_definitions(PEACH_LINUX)
 elseif (WIN32)
     add_compile_definitions(PEACH_WINDOWS)
