@@ -2,7 +2,7 @@
 
 
 #ifdef PEACH_WINDOWS
-#include "system/Window.hpp"
+#include "peach/system/Window.hpp"
 #include "external/fix_win32_compatibility.h" // should be included before dwmapi.h
 #include "dwmapi.h"
 #endif
