@@ -6,14 +6,27 @@ set(CMAKE_CXX_STANDARD 20)
 
 file(GLOB_RECURSE PEACH_SRC ${CMAKE_CURRENT_SOURCE_DIR}/peach/*.cpp)
 
+
+set(IMGUI_DIR external/imgui)
+set(IMGUI_SRC
+        ${IMGUI_DIR}/imgui.cpp
+        ${IMGUI_DIR}/imgui_demo.cpp
+        ${IMGUI_DIR}/imgui_draw.cpp
+        ${IMGUI_DIR}/imgui_tables.cpp
+        ${IMGUI_DIR}/imgui_widgets.cpp
+)
+
+set(RL_IMGUI_DIR external/rlimgui)
+set(RL_IMGUI_SRC ${RL_IMGUI_DIR}/rlImGui.cpp)
+
 set(MAC_SRC)
 if(APPLE)
     set(MAC_SRC peach/system/OS.mm)
 endif()
 
-add_library(${PROJECT_NAME} STATIC ${PEACH_SRC} ${MAC_SRC})
+add_library(${PROJECT_NAME} STATIC ${PEACH_SRC} ${IMGUI_SRC} ${RL_IMGUI_SRC} ${MAC_SRC})
 
-target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/)
+target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/ ${CMAKE_CURRENT_SOURCE_DIR}/${IMGUI_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${RL_IMGUI_DIR})
 
 add_compile_definitions(SUPPORT_BUSY_WAIT_LOOP)
 add_subdirectory(external/raylib)
@@ -21,6 +34,10 @@ target_link_libraries(${PROJECT_NAME} raylib)
 
 add_subdirectory(external/pugixml)
 target_link_libraries(${PROJECT_NAME} pugixml)
+
+add_subdirectory(external/eventpp)
+target_link_libraries(${PROJECT_NAME} eventpp)
+
 
 if (WIN32)
     target_link_libraries(${PROJECT_NAME} dwmapi)

@@ -1,6 +1,6 @@
-#include "Game.hpp"
+#include "peach/Game.hpp"
 #include "MyScene.hpp"
-#include "system/Window.hpp"
+#include "peach/system/Window.hpp"
 
 using namespace peach;
 

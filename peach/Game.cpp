@@ -2,24 +2,27 @@
 
 #include <cfloat>
 
+#include "imgui.h"
 #include "sound/SoundManager.hpp"
 #include "Sprite.hpp"
 #include "Text.hpp"
 #include "utilities/Timer.hpp"
 #include "utilities/Tween.hpp"
 #include "rlgl.h"
+#include "rlImGui.h"
 #include "math/Vector2.hpp"
 #include "system/Window.hpp"
 
 namespace peach {
 	std::unique_ptr<Scene> Game::scene;
 	std::shared_ptr<Camera> Game::defaultCamera = nullptr;
-	std::vector<std::shared_ptr<Camera>> Game::cameras = {};
+	std::vector<std::shared_ptr<Camera> > Game::cameras = {};
 
 	std::unique_ptr<Scene> Game::nextScene = nullptr;
 	bool Game::switching = false;
 
 	void Game::start(std::unique_ptr<Scene> initialScene) {
+		rlImGuiSetup(true);
 		scene = std::move(initialScene);
 		defaultCamera = std::make_shared<Camera>();
 		cameras = {defaultCamera};
@@ -106,6 +109,8 @@ namespace peach {
 		sound::SoundManager::update(delta);
 		scene->update(delta);
 
+		rlImGuiBegin();
+
 		for (const auto &camera: cameras) {
 			if (camera == nullptr) {
 				continue;
@@ -121,7 +126,8 @@ namespace peach {
 					continue;
 				}
 
-				rlSetBlendFactorsSeparate(RL_SRC_ALPHA, RL_ONE_MINUS_SRC_ALPHA, RL_ONE, RL_ONE, RL_BLEND_EQUATION, RL_BLEND_EQUATION_ALPHA);
+				rlSetBlendFactorsSeparate(RL_SRC_ALPHA, RL_ONE_MINUS_SRC_ALPHA, RL_ONE, RL_ONE, RL_BLEND_EQUATION,
+				                          RL_BLEND_EQUATION_ALPHA);
 				BeginBlendMode(BLEND_CUSTOM_SEPARATE);
 				member->draw(0.0f, 0.0f, camera);
 				EndBlendMode();
@@ -129,11 +135,13 @@ namespace peach {
 
 			if (camera->flashAlpha > 0.0f) {
 				DrawTexturePro(camera->flashTexture, Rectangle{.x = 0.0f, .y = 0.0f, .width = 1.0f, .height = 1.0f},
-							   Rectangle{.x = camera->target.x,
-										 .y = camera->target.y,
-										 .width = static_cast<float>(GetRenderWidth()),
-										 .height = static_cast<float>(GetRenderHeight())},
-							   math::Vector2::zero(), 0.0f, ColorAlpha(camera->flashColor, camera->flashAlpha));
+				               Rectangle{
+					               .x = camera->target.x,
+					               .y = camera->target.y,
+					               .width = static_cast<float>(GetRenderWidth()),
+					               .height = static_cast<float>(GetRenderHeight())
+				               },
+				               math::Vector2::zero(), 0.0f, ColorAlpha(camera->flashColor, camera->flashAlpha));
 			}
 
 			EndMode2D();
@@ -142,6 +150,10 @@ namespace peach {
 
 		BeginDrawing();
 		ClearBackground(scene->backgroundColor);
+
+#ifdef IMGUI_HAS_DOCK
+		ImGui::DockSpaceOverViewport(0, nullptr, ImGuiDockNodeFlags_PassthruCentralNode);
+#endif
 
 		for (const auto &camera: cameras) {
 			if (camera == nullptr) {
@@ -154,16 +166,20 @@ namespace peach {
 				BeginShaderMode(shader->getShader());
 			}
 			DrawTextureRec(camera->getRenderTexture().texture,
-						   Rectangle{.x = 0,
-									 .y = 0,
-									 .width = static_cast<float>(camera->getRenderTexture().texture.width),
-									 .height = static_cast<float>(-camera->getRenderTexture().texture.height)},
-						   Vector2Zero(), camera->color);
+			               Rectangle{
+				               .x = 0,
+				               .y = 0,
+				               .width = static_cast<float>(camera->getRenderTexture().texture.width),
+				               .height = static_cast<float>(-camera->getRenderTexture().texture.height)
+			               },
+			               Vector2Zero(), camera->color);
 			for (size_t i = 0; i < camera->shaders.size(); i++) {
 				EndShaderMode();
 			}
 			EndBlendMode();
 		}
+
+		rlImGuiEnd();
 
 		EndDrawing();
 
@@ -171,5 +187,4 @@ namespace peach {
 			_switchScene(std::move(nextScene));
 		}
 	}
-
 } // namespace peach

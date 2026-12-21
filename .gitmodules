@@ -4,3 +4,12 @@
 [submodule "external/raylib"]
 	path = external/raylib
 	url = https://github.com/raysan5/raylib/
+[submodule "external/imgui"]
+	path = external/imgui
+	url = https://github.com/ocornut/imgui
+[submodule "rlimgui"]
+	path = external/rlimgui
+	url = https://github.com/raylib-extras/rlImGui
+[submodule "external/eventpp"]
+	path = external/eventpp
+	url = https://github.com/Vortex2Oblivion/eventpp

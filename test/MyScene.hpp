@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Scene.hpp"
-#include "Text.hpp"
+#include "peach/Scene.hpp"
+#include "peach/Text.hpp"
 
 using namespace peach;
 

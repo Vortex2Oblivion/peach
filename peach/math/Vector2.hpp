@@ -1,5 +1,6 @@
 #pragma once
 
+#include "imgui.h"
 #include "raylib.h"
 
 namespace peach::math
@@ -21,55 +22,57 @@ namespace peach::math
         [[nodiscard]] float distanceSquared(::Vector2 vec) const;
         [[nodiscard]] float angle(::Vector2 vec) const;
         [[nodiscard]] float lineAngle(::Vector2 vec) const;
-        [[nodiscard]] math::Vector2 normalize() const;
-        [[nodiscard]] math::Vector2 transform(const Matrix& mat) const;
-        [[nodiscard]] math::Vector2 lerp(::Vector2 vec, float amount) const;
-        [[nodiscard]] math::Vector2 reflect(::Vector2 normal) const;
-        [[nodiscard]] math::Vector2 min(::Vector2 vec) const;
-        [[nodiscard]] math::Vector2 max(::Vector2 vec) const;
-        [[nodiscard]] math::Vector2 rotate(float radians) const;
-        [[nodiscard]] math::Vector2 moveTowards(::Vector2 target, float maxDistance) const;
-        [[nodiscard]] math::Vector2 invert() const;
-        [[nodiscard]] math::Vector2 clamp(::Vector2 min, ::Vector2 max) const;
-        [[nodiscard]] math::Vector2 clamp(float min, float max) const;
+        [[nodiscard]] Vector2 normalize() const;
+        [[nodiscard]] Vector2 transform(const Matrix& mat) const;
+        [[nodiscard]] Vector2 lerp(::Vector2 vec, float amount) const;
+        [[nodiscard]] Vector2 reflect(::Vector2 normal) const;
+        [[nodiscard]] Vector2 min(::Vector2 vec) const;
+        [[nodiscard]] Vector2 max(::Vector2 vec) const;
+        [[nodiscard]] Vector2 rotate(float radians) const;
+        [[nodiscard]] Vector2 moveTowards(::Vector2 target, float maxDistance) const;
+        [[nodiscard]] Vector2 invert() const;
+        [[nodiscard]] Vector2 clamp(::Vector2 min, ::Vector2 max) const;
+        [[nodiscard]] Vector2 clamp(float min, float max) const;
         [[nodiscard]] bool equals(::Vector2 vec) const;
-        [[nodiscard]] math::Vector2 refract(::Vector2 n, float r) const;
+        [[nodiscard]] Vector2 refract(::Vector2 n, float r) const;
+
+        explicit operator ImVec2();
 
         Vector2& operator=(const ::Vector2& vec);
         bool operator==(const ::Vector2& vec) const;
         bool operator!=(const ::Vector2& vec) const;
 
-        math::Vector2 operator+(const ::Vector2& vector2) const;
-        math::Vector2 operator+(float num) const;
+        Vector2 operator+(const ::Vector2& vector2) const;
+        Vector2 operator+(float num) const;
 
-        math::Vector2 operator+=(const ::Vector2& vector2);
-        math::Vector2 operator+=(float num);
+        Vector2 operator+=(const ::Vector2& vector2);
+        Vector2 operator+=(float num);
 
-        math::Vector2 operator-(const ::Vector2& vector2) const;
-        math::Vector2 operator-(float num) const;
+        Vector2 operator-(const ::Vector2& vector2) const;
+        Vector2 operator-(float num) const;
 
-        math::Vector2 operator-=(const ::Vector2& vector2);
-        math::Vector2 operator-=(float num);
+        Vector2 operator-=(const ::Vector2& vector2);
+        Vector2 operator-=(float num);
 
-        math::Vector2 operator*(const ::Vector2& vector2) const;
-        math::Vector2 operator*(float num) const;
+        Vector2 operator*(const ::Vector2& vector2) const;
+        Vector2 operator*(float num) const;
 
-        math::Vector2 operator*=(const ::Vector2& vector2);
-        math::Vector2 operator*=(float num);
+        Vector2 operator*=(const ::Vector2& vector2);
+        Vector2 operator*=(float num);
 
-        math::Vector2 operator/(const ::Vector2& vector2) const;
-        math::Vector2 operator/(float num) const;
+        Vector2 operator/(const ::Vector2& vector2) const;
+        Vector2 operator/(float num) const;
 
-        math::Vector2 operator/=(const ::Vector2& vector2);
-        math::Vector2 operator/=(float num);
+        Vector2 operator/=(const ::Vector2& vector2);
+        Vector2 operator/=(float num);
 
-        math::Vector2 operator%(const ::Vector2& vector2) const;
-        math::Vector2 operator%(float num) const;
+        Vector2 operator%(const ::Vector2& vector2) const;
+        Vector2 operator%(float num) const;
 
-        math::Vector2 operator%=(const ::Vector2& vector2);
-        math::Vector2 operator%=(float num);
+        Vector2 operator%=(const ::Vector2& vector2);
+        Vector2 operator%=(float num);
 
-        static math::Vector2 zero();
-        static math::Vector2 one();
+        static Vector2 zero();
+        static Vector2 one();
     };
 }
