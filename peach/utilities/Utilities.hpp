@@ -4,7 +4,7 @@
 #include <functional>
 #include <string>
 
-namespace peach::utilities {
+namespace peach::Utilities {
 	/**
 	 * @see https://gist.github.com/dgoguerra/7194777
 	 */

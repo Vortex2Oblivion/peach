@@ -1,44 +1,59 @@
 #include "Game.hpp"
 
 #include <cfloat>
+#include <format>
 
-#include "imgui.h"
-#include "sound/SoundManager.hpp"
 #include "Sprite.hpp"
 #include "Text.hpp"
+#include "imgui.h"
+#include "math/Vector2.hpp"
+#include "rlImGui.h"
+#include "rlgl.h"
+#include "sound/SoundManager.hpp"
+#include "system/ProcessInfo.hpp"
+#include "system/Window.hpp"
+#include "ui/Text.hpp"
 #include "utilities/Timer.hpp"
 #include "utilities/Tween.hpp"
-#include "rlgl.h"
-#include "rlImGui.h"
-#include "math/Vector2.hpp"
-#include "system/Window.hpp"
+#include "utilities/Utilities.hpp"
 
 namespace peach {
-	std::unique_ptr<Scene> Game::scene;
+	std::shared_ptr<Scene> Game::scene;
 	std::shared_ptr<Camera> Game::defaultCamera = nullptr;
-	std::vector<std::shared_ptr<Camera> > Game::cameras = {};
+	std::vector<std::shared_ptr<Camera>> Game::cameras = {};
 
-	std::unique_ptr<Scene> Game::nextScene = nullptr;
+	std::shared_ptr<Scene> Game::nextScene = nullptr;
 	bool Game::switching = false;
 
-	void Game::start(std::unique_ptr<Scene> initialScene) {
+	eventpp::CallbackList<void(std::shared_ptr<Scene>)> Game::preSceneCreate = eventpp::CallbackList<void(std::shared_ptr<Scene>)>();
+	eventpp::CallbackList<void(std::shared_ptr<Scene>)> Game::postSceneCreate = eventpp::CallbackList<void(std::shared_ptr<Scene>)>();
+
+	ui::Window Game::debugWindow = ui::Window(10, 10, "Debug");
+	std::shared_ptr<ui::Text> Game::debugText = std::make_shared<ui::Text>();
+
+	void Game::start(const std::shared_ptr<Scene> &initialScene) {
 		rlImGuiSetup(true);
-		scene = std::move(initialScene);
+		scene = initialScene;
 		defaultCamera = std::make_shared<Camera>();
 		cameras = {defaultCamera};
+
+		debugWindow.add(debugText);
+
+		preSceneCreate(scene);
 		scene->create();
+		postSceneCreate(scene);
 
 		while (!system::Window::shouldClose()) {
 			update(GetFrameTime());
 		}
 	}
 
-	void Game::switchScene(std::unique_ptr<Scene> newScene) {
-		nextScene = std::move(newScene);
+	void Game::switchScene(const std::shared_ptr<Scene> &newScene) {
+		nextScene = newScene;
 		switching = true;
 	}
 
-	void Game::_switchScene(std::unique_ptr<Scene> newScene) {
+	void Game::_switchScene(const std::shared_ptr<Scene> &newScene) {
 		scene->alive = false;
 		scene->initialized = false;
 
@@ -54,8 +69,11 @@ namespace peach {
 		defaultCamera = std::make_shared<Camera>();
 		cameras = {defaultCamera};
 
-		scene = std::move(newScene);
+		scene = newScene;
+
+		preSceneCreate(scene);
 		scene->create();
+		postSceneCreate(scene);
 
 		switching = false;
 		nextScene = nullptr;
@@ -75,6 +93,8 @@ namespace peach {
 		animation::AnimationController::clearFramesDataCache();
 		Text::clearFontCache();
 		sound::SoundManager::clearCache();
+
+		rlImGuiShutdown();
 	}
 
 	bool Game::isSwitching() { return switching; }
@@ -126,8 +146,7 @@ namespace peach {
 					continue;
 				}
 
-				rlSetBlendFactorsSeparate(RL_SRC_ALPHA, RL_ONE_MINUS_SRC_ALPHA, RL_ONE, RL_ONE, RL_BLEND_EQUATION,
-				                          RL_BLEND_EQUATION_ALPHA);
+				rlSetBlendFactorsSeparate(RL_SRC_ALPHA, RL_ONE_MINUS_SRC_ALPHA, RL_ONE, RL_ONE, RL_BLEND_EQUATION, RL_BLEND_EQUATION_ALPHA);
 				BeginBlendMode(BLEND_CUSTOM_SEPARATE);
 				member->draw(0.0f, 0.0f, camera);
 				EndBlendMode();
@@ -135,13 +154,11 @@ namespace peach {
 
 			if (camera->flashAlpha > 0.0f) {
 				DrawTexturePro(camera->flashTexture, Rectangle{.x = 0.0f, .y = 0.0f, .width = 1.0f, .height = 1.0f},
-				               Rectangle{
-					               .x = camera->target.x,
-					               .y = camera->target.y,
-					               .width = static_cast<float>(GetRenderWidth()),
-					               .height = static_cast<float>(GetRenderHeight())
-				               },
-				               math::Vector2::zero(), 0.0f, ColorAlpha(camera->flashColor, camera->flashAlpha));
+							   Rectangle{.x = camera->target.x,
+										 .y = camera->target.y,
+										 .width = static_cast<float>(GetRenderWidth()),
+										 .height = static_cast<float>(GetRenderHeight())},
+							   math::Vector2::zero(), 0.0f, ColorAlpha(camera->flashColor, camera->flashAlpha));
 			}
 
 			EndMode2D();
@@ -166,25 +183,29 @@ namespace peach {
 				BeginShaderMode(shader->getShader());
 			}
 			DrawTextureRec(camera->getRenderTexture().texture,
-			               Rectangle{
-				               .x = 0,
-				               .y = 0,
-				               .width = static_cast<float>(camera->getRenderTexture().texture.width),
-				               .height = static_cast<float>(-camera->getRenderTexture().texture.height)
-			               },
-			               Vector2Zero(), camera->color);
+						   Rectangle{.x = 0,
+									 .y = 0,
+									 .width = static_cast<float>(camera->getRenderTexture().texture.width),
+									 .height = static_cast<float>(-camera->getRenderTexture().texture.height)},
+						   Vector2Zero(), camera->color);
 			for (size_t i = 0; i < camera->shaders.size(); i++) {
 				EndShaderMode();
 			}
 			EndBlendMode();
 		}
 
+		debugText->setText(std::format(
+				"FPS: {}\nDRAM: {} / {}\nVRAM: {}", GetFPS(), Utilities::formatBytes(system::ProcessInfo::getMemoryUsage()),
+				Utilities::formatBytes(system::ProcessInfo::getMemoryPeak()), Utilities::formatBytes(Sprite::getEstimatedVRAMUsage())));
+		debugWindow.update(delta);
+		debugWindow.draw(0, 0, nullptr);
+
 		rlImGuiEnd();
 
 		EndDrawing();
 
 		if (nextScene != nullptr) {
-			_switchScene(std::move(nextScene));
+			_switchScene(nextScene);
 		}
 	}
 } // namespace peach

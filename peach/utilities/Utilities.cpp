@@ -7,7 +7,7 @@
 
 #include "raylib.h"
 
-namespace peach::utilities {
+namespace peach::Utilities {
 	std::string formatBytes(const size_t bytes, const uint8_t precision) {
 		const std::array<std::string, 5> suffix = {"B", "KB", "MB", "GB", "TB"};
 

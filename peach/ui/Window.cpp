@@ -10,6 +10,7 @@ namespace peach::ui {
 	Window::~Window() = default;
 
 	bool Window::begin() {
+		ImGui::SetNextWindowPos(static_cast<ImVec2>(position), ImGuiCond_FirstUseEver);
 		const bool wasOpen = open;
 		const bool begin = ImGui::Begin(title.c_str(), &open, flags);
 		if (open != wasOpen) {

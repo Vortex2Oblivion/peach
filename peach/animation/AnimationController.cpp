@@ -77,16 +77,16 @@ namespace peach::animation {
 		}
 
 		const auto fileContent = LoadFileText(path.c_str());
-		const auto lines = utilities::split(fileContent, "\n");
+		const auto lines = Utilities::split(fileContent, "\n");
 		for (const auto &line: lines) {
-			auto currentFrameData = utilities::split(line, "=");
+			auto currentFrameData = Utilities::split(line, "=");
 
 
-			const std::string name = utilities::trim(currentFrameData[0]);
+			const std::string name = Utilities::trim(currentFrameData[0]);
 
-			const std::string framesDataStr = utilities::trim(currentFrameData.size() >= 2 ? currentFrameData[1] : "");
+			const std::string framesDataStr = Utilities::trim(currentFrameData.size() >= 2 ? currentFrameData[1] : "");
 
-			auto rectData = utilities::split(framesDataStr, " ");
+			auto rectData = Utilities::split(framesDataStr, " ");
 
 			// fix wierd crash when going out of bounds sometimes
 			if (rectData.size() < 4) {
@@ -161,7 +161,7 @@ namespace peach::animation {
 
 	void AnimationController::addOffset(const std::string &name, const float x, const float y) { addOffset(name, math::Vector2(x, y)); }
 
-	void AnimationController::addOffset(const std::string &name, const math::Vector2 offset) { animationOffsets[name] = offset; }
+	void AnimationController::addOffset(const std::string &name, const math::Vector2& offset) { animationOffsets[name] = offset; }
 
 	void AnimationController::swap(const std::string &a, const std::string &b) {
 		std::swap(animations[a], animations[b]);

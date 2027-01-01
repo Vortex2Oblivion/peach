@@ -17,7 +17,7 @@ namespace peach {
 
 		void loadFont(const std::filesystem::path &path);
 		std::string getText();
-		void setText(const std::string &newText);
+		virtual void setText(const std::string &newText);
 
 		static void clearFontCache();
 

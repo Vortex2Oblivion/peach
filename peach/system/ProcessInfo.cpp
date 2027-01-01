@@ -1,4 +1,4 @@
-#include "peach/utilities/ProcessInfo.hpp"
+#include "ProcessInfo.hpp"
 
 
 #if defined(_WIN32)
@@ -22,7 +22,7 @@
 #endif
 #endif
 
-namespace peach::utilities {
+namespace peach::system {
 	size_t ProcessInfo::getMemoryUsage() {
 #if defined(_WIN32)
 		/* Windows -------------------------------------------------- */

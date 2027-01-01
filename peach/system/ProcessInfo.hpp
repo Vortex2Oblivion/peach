@@ -3,7 +3,7 @@
 #include <cstddef>
 
 
-namespace peach::utilities {
+namespace peach::system {
 	class ProcessInfo {
         public:
             /**
