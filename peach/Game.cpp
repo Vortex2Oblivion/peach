@@ -33,6 +33,9 @@ namespace peach {
 
 	void Game::start(const std::shared_ptr<Scene> &initialScene) {
 		rlImGuiSetup(true);
+#ifdef IMGUI_HAS_DOCK
+		ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+#endif
 		scene = initialScene;
 		defaultCamera = std::make_shared<Camera>();
 		cameras = {defaultCamera};
