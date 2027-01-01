@@ -62,7 +62,6 @@ namespace peach {
 
 		Sprite::clearTextureCache();
 		animation::AnimationController::clearFramesDataCache();
-		Text::clearFontCache();
 		sound::SoundManager::clearCache();
 
 		cameras.clear();
@@ -91,7 +90,6 @@ namespace peach {
 
 		Sprite::clearTextureCache();
 		animation::AnimationController::clearFramesDataCache();
-		Text::clearFontCache();
 		sound::SoundManager::clearCache();
 
 		rlImGuiShutdown();

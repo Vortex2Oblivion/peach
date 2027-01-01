@@ -1,11 +1,17 @@
 #pragma once
 
-#include "Sprite.hpp"
+#include "Object.hpp"
+
+#ifndef FONT_TTF_DEFAULT_SIZE
+#define FONT_TTF_DEFAULT_SIZE 32 // TTF font generation default char size (char-height)
+#endif
+#ifndef FONT_TTF_DEFAULT_NUMCHARS
+#define FONT_TTF_DEFAULT_NUMCHARS 95 // TTF font generation default charset: 95 glyphs (ASCII 32..126)
+#endif
 
 namespace peach {
 	class Text : public Object {
 	public:
-		static std::unordered_map<std::filesystem::path, Font> fontCache;
 		explicit Text(float x = 0.0f, float y = 0.0f, const std::string &text = "");
 		~Text() override;
 
@@ -15,17 +21,18 @@ namespace peach {
 
 		Color borderColor = BLACK;
 
-		void loadFont(const std::filesystem::path &path);
 		std::string getText();
 		virtual void setText(const std::string &newText);
 
-		static void clearFontCache();
+		void loadFont(const std::filesystem::path &path, int fontSize = FONT_TTF_DEFAULT_SIZE);
+		void loadCodepoints(const std::string &codepoints);
 
 	protected:
 		void drawToScreen() override;
 		void prepareToDraw() override;
 		std::string text;
 		Font font = GetFontDefault();
-		static std::unordered_map<std::string, Texture> textureCache;
+		int *codepoints = nullptr;
+		int codepointCount = FONT_TTF_DEFAULT_NUMCHARS;
 	};
 } // namespace peach
