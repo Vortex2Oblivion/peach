@@ -13,3 +13,6 @@
 [submodule "external/eventpp"]
 	path = external/eventpp
 	url = https://github.com/Vortex2Oblivion/eventpp
+[submodule "external/box2d"]
+	path = external/box2d
+	url = https://github.com/erincatto/box2d
