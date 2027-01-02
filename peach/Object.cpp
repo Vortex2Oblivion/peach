@@ -118,6 +118,7 @@ namespace peach {
 		}
 		for (const auto &shader: shaders) {
 			BeginShaderMode(shader->getShader());
+			shader->updateSampler2DS();
 		}
 
 

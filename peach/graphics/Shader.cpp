@@ -13,6 +13,14 @@ namespace peach::graphics {
 			UnloadShader(shader);
 		}
 	}
+	void Shader::updateSampler2DS() {
+		if (sampler2DTextures.empty()) {
+			return;
+		}
+		for (auto const &[key, val]: sampler2DTextures) {
+			SetShaderValueTexture(shader, key, val);
+		}
+	}
 
 
 	::Shader Shader::getShader() const { return shader; }

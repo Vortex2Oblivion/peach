@@ -182,6 +182,7 @@ namespace peach {
 			BeginBlendMode(BLEND_ALPHA_PREMULTIPLY);
 			for (const auto &shader: camera->shaders) {
 				BeginShaderMode(shader->getShader());
+				shader->updateSampler2DS();
 			}
 			DrawTextureRec(camera->getRenderTexture().texture,
 						   Rectangle{.x = 0,
